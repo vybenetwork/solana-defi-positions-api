@@ -4,7 +4,7 @@
 
 [![Demo](https://img.shields.io/badge/Demo-Solana%20DeFi%20Positions%20API%20live%20app-c2410c?style=for-the-badge&logo=googlechrome&logoColor=white)](https://solana-defi-positions-api.vybenetwork.com?utm_source=defi-positions-api-readme&utm_medium=referral)
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-5b21b6?style=for-the-badge&logo=github&logoColor=white)](https://github.com/vybenetwork/solana-defi-positions-api)
-[![DeFi positions guide](https://img.shields.io/badge/Guides-Lend%20%26%20LP%20positions-3b82f6?style=for-the-badge&logo=gitbook&logoColor=white)](https://docs.vybenetwork.com/docs/positions-yields-staking)
+[![DeFi positions guide](https://img.shields.io/badge/Guides-Lend%20%26%20LP%20positions-3b82f6?style=for-the-badge&logo=gitbook&logoColor=white)](https://docs.vybenetwork.com/docs/defi-positions)
 [![DeFi positions API](https://img.shields.io/badge/Endpoint-DeFi%20positions-6366f1?style=for-the-badge&logo=swagger&logoColor=white)](https://docs.vybenetwork.com/reference/get_defi_accounts_v4_proxy)
 [![Wallet token balance API](https://img.shields.io/badge/Endpoint-Wallet%20token%20balance-8b5cf6?style=for-the-badge&logo=swagger&logoColor=white)](https://docs.vybenetwork.com/reference/get_wallet_tokens_v4)
 [![API Key](https://img.shields.io/badge/Vybe-API%20key-1e3a8a?style=for-the-badge&logo=gitbook&logoColor=white)](https://vybe.fyi/api-pricing?utm_source=defi-positions-api-readme&utm_medium=referral)
@@ -23,7 +23,7 @@ Try the live demo: [`https://solana-defi-positions-api.vybenetwork.com`](https:/
 
 - **[Try the LIVE demo →](https://solana-defi-positions-api.vybenetwork.com?utm_source=defi-positions-api-readme&utm_medium=referral)**
 - **[Get your free Vybe API key →](https://vybe.fyi/api-pricing?utm_source=defi-positions-api-readme&utm_medium=referral)**
-- **[Positions (lending & LPs) guide →](https://docs.vybenetwork.com/docs/positions-yields-staking)**
+- **[Positions (lending & LPs) guide →](https://docs.vybenetwork.com/docs/defi-positions)**
 - **[Realtime wallet balances guide →](https://docs.vybenetwork.com/docs/token-balances)**
 - **[DeFi positions endpoint →](https://docs.vybenetwork.com/reference/get_defi_accounts_v4_proxy)**
 - **[Wallet token balance endpoint →](https://docs.vybenetwork.com/reference/get_wallet_tokens_v4)**
@@ -88,7 +88,7 @@ Get your API keys at [`https://vybe.fyi/api-pricing`](https://vybe.fyi/api-prici
 ### Solana API docs for these endpoints
 
 - **Positions / lending & LPs (guides)**:
-  - [https://docs.vybenetwork.com/docs/positions-yields-staking](https://docs.vybenetwork.com/docs/positions-yields-staking)
+  - [https://docs.vybenetwork.com/docs/defi-positions](https://docs.vybenetwork.com/docs/defi-positions)
 - **Realtime wallet balances (guides)**:
   - [https://docs.vybenetwork.com/docs/token-balances](https://docs.vybenetwork.com/docs/token-balances)
 - **DeFi positions (`GET /v4/wallets/{ownerAddress}/defi-positions`)**:
