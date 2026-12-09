@@ -17,6 +17,22 @@ const PUBLIC_PROTOCOL_ICON_DIR = path.join(ROOT_DIR, 'public', 'data', 'protocol
 const RUNTIME_PROTOCOL_ICON_DIR = path.join(DATA_DIR, 'protocol-icons');
 const META_CACHE_PATH = path.join(DATA_DIR, 'token-meta-cache.json');
 
+/** Filename-safe mint. Rejects slashes and `..`, which path.join would resolve outside the icon dir. */
+function iconFileBase(mint: string): string | null {
+  const m = mint.trim();
+  if (!m || m.length > 80) return null;
+  if (!/^[A-Za-z0-9._-]+$/.test(m)) return null;
+  if (m === '.' || m === '..' || m.includes('..')) return null;
+  return m;
+}
+
+function pathInsideDir(dir: string, fileName: string): string | null {
+  const root = path.resolve(dir);
+  const filePath = path.resolve(root, fileName);
+  if (filePath !== root && !filePath.startsWith(root + path.sep)) return null;
+  return filePath;
+}
+
 export const PUBLIC_ICON_WEB_PREFIX = '/data/token-icons';
 export const RUNTIME_ICON_WEB_PREFIX = '/cached/token-icons';
 export const PUBLIC_PROTOCOL_ICON_WEB_PREFIX = '/data/protocol-icons';
@@ -162,7 +178,7 @@ export function getCachedTokenIconWebPath(mint: string): string | undefined {
 
 /** Remove cached icon files so a bad Jupiter/Vybe URL can be replaced. */
 export function removeTokenIconFiles(mint: string): void {
-  const m = mint.trim();
+  const m = iconFileBase(mint);
   if (!m) return;
   for (const dir of [PUBLIC_ICON_DIR, RUNTIME_ICON_DIR]) {
     if (!fs.existsSync(dir)) continue;
@@ -198,6 +214,7 @@ function removeInvalidIconFile(filePath: string): void {
 }
 
 function findExistingIcon(mint: string): { webPath: string; filePath: string } | null {
+  if (!iconFileBase(mint)) return null;
   // Prefer /cached/… (dedicated long-cache mount) over /data/… under public/.
   for (const [dir, prefix] of [
     [RUNTIME_ICON_DIR, RUNTIME_ICON_WEB_PREFIX],
@@ -319,9 +336,12 @@ async function downloadAndCacheIcon(
     const { buf, contentType } = fetched;
 
     if (isImageBuffer(buf)) {
+      const base = iconFileBase(mint);
+      if (!base) return undefined;
       const ext = iconExtension(buf, contentType, tryUrl);
-      const fileName = `${mint}${ext}`;
-      const filePath = path.join(RUNTIME_ICON_DIR, fileName);
+      const fileName = `${base}${ext}`;
+      const filePath = pathInsideDir(RUNTIME_ICON_DIR, fileName);
+      if (!filePath) return undefined;
       fs.writeFileSync(filePath, buf);
       return `${RUNTIME_ICON_WEB_PREFIX}/${fileName}`;
     }
@@ -340,7 +360,7 @@ export async function ensureTokenIconCached(
   remoteUrl: string | undefined,
   options: { force?: boolean } = {},
 ): Promise<string | undefined> {
-  const m = mint.trim();
+  const m = iconFileBase(mint);
   if (!m) return undefined;
 
   if (options.force === true) {
