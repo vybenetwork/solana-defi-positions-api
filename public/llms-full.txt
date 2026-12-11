@@ -9,7 +9,7 @@ Source: https://solana-defi-positions-api.vybenetwork.com/
 
 Solana DeFi positions API for LPs, lending, staking & yield farming across 50+ protocols. SonarWatch alternative wallet tracker powered by the Vybe API.
 
-VybeDeFi positions
+Vybe DeFi positions
 
 ## Lending, staking, LP, and reward positions
 
@@ -19,15 +19,15 @@ Token holdings load beside those positions, with symbols filled in for the mints
 
 ### Endpoints Used:
 
-- DeFi Positions API `GET /v4/wallets/{ownerAddress}/defi-positions`
+- DeFi Positions API `GET /v4/wallets/{ownerAddress}/defi-positions``
 
-- Wallet Token Balance API `GET /v4/wallets/{ownerAddress}/token-balance`
+- Wallet Token Balance API `GET /v4/wallets/{ownerAddress}/token-balance``
 
-- Token Details API `GET /v4/tokens/{mintAddress}`
+- Token Details API `GET /v4/tokens/{mintAddress}``
 
-- Token Trade History API `GET /v4/trades`
+- Token Trade History API `GET /v4/trades``
 
-- Labeled Programs API `GET /v4/programs/labeled-program-accounts`
+- Labeled Programs API `GET /v4/programs/labeled-program-accounts``
 
 ### Positions
 
