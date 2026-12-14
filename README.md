@@ -15,7 +15,7 @@
 
 It includes a production-ready Node.js backend and a modern frontend that integrate Vybe’s DeFi positions and wallet token-balance endpoints—explore platform cards, position tables, APY badges, USD magnitude indicators, and symbol enrichment for LP / lending / staking rows.
 
-Try the live demo: [`https://solana-defi-positions-api.vybenetwork.com`](https://solana-defi-positions-api.vybenetwork.com?utm_source=defi-positions-api-readme&utm_medium=referral)
+Try the live demo: [https://solana-defi-positions-api.vybenetwork.com](https://solana-defi-positions-api.vybenetwork.com?utm_source=defi-positions-api-readme&utm_medium=referral)
 
 ![Solana DeFi Positions API app](screenshots/solana-defi-positions-api-app-demo.jpg)
 
@@ -67,7 +67,7 @@ Then open **http://localhost:3001**, paste a Solana wallet address, and load DeF
 | `HTTP_PROXY_POOL_SIZE` | No | Rotating proxy slot count | `10` |
 | `HTTP_PROXY_WARMUP` | No | Warm Jupiter/pump.fun at startup | `true` |
 
-Get your API keys at [`https://vybe.fyi/api-pricing`](https://vybe.fyi/api-pricing?utm_source=defi-positions-api-readme&utm_medium=referral).
+Get your API keys at [https://vybe.fyi/api-pricing](https://vybe.fyi/api-pricing?utm_source=defi-positions-api-readme&utm_medium=referral).
 
 ---
 
